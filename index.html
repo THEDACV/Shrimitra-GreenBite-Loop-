@@ -1,0 +1,1891 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      GreenBite Loop - Bangalore's Local Organic Farmers Marketplace
+    </title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      :root {
+        --primary: #2e7d32;
+        --primary-light: #4caf50;
+        --primary-dark: #1b5e20;
+        --secondary: #ff9800;
+        --light: #f5f5f5;
+        --dark: #333;
+        --gray: #757575;
+        --white: #ffffff;
+        --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        --online: #4caf50;
+        --offline: #f44336;
+        --bangalore-orange: #ff671f;
+        --bangalore-green: #046a38;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background-color: #f9f9f9;
+        color: var(--dark);
+        line-height: 1.6;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* Header Styles */
+      header {
+        background-color: var(--white);
+        box-shadow: var(--shadow);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+
+      .header-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 0;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .logo i {
+        color: var(--bangalore-green);
+        font-size: 28px;
+      }
+
+      .logo h1 {
+        font-size: 24px;
+        color: var(--bangalore-green);
+      }
+
+      .logo span {
+        color: var(--bangalore-orange);
+      }
+
+      .location-selector {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: #f0f8f0;
+        padding: 8px 15px;
+        border-radius: 20px;
+        font-size: 14px;
+        cursor: pointer;
+      }
+
+      .location-selector i {
+        color: var(--bangalore-green);
+      }
+
+      nav ul {
+        display: flex;
+        list-style: none;
+        gap: 25px;
+      }
+
+      nav a {
+        text-decoration: none;
+        color: var(--dark);
+        font-weight: 500;
+        transition: color 0.3s;
+      }
+
+      nav a:hover {
+        color: var(--bangalore-green);
+      }
+
+      .user-actions {
+        display: flex;
+        gap: 15px;
+        align-items: center;
+      }
+
+      .btn {
+        padding: 8px 16px;
+        border-radius: 4px;
+        border: none;
+        cursor: pointer;
+        font-weight: 500;
+        transition: all 0.3s;
+      }
+
+      .btn-primary {
+        background-color: var(--bangalore-green);
+        color: var(--white);
+      }
+
+      .btn-primary:hover {
+        background-color: var(--primary-dark);
+      }
+
+      .btn-outline {
+        background-color: transparent;
+        border: 1px solid var(--bangalore-green);
+        color: var(--bangalore-green);
+      }
+
+      .btn-outline:hover {
+        background-color: var(--bangalore-green);
+        color: var(--white);
+      }
+
+      .btn-whatsapp {
+        background-color: #25d366;
+        color: white;
+      }
+
+      /* Hero Section */
+      .hero {
+        background: linear-gradient(
+            rgba(4, 106, 56, 0.8),
+            rgba(4, 106, 56, 0.9)
+          ),
+          url("https://images.unsplash.com/photo-1593115057322-e94b77572f20?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80");
+        background-size: cover;
+        background-position: center;
+        color: var(--white);
+        padding: 80px 0;
+        text-align: center;
+      }
+
+      .hero h2 {
+        font-size: 42px;
+        margin-bottom: 20px;
+      }
+
+      .hero p {
+        font-size: 18px;
+        max-width: 700px;
+        margin: 0 auto 30px;
+      }
+
+      .search-bar {
+        max-width: 600px;
+        margin: 0 auto;
+        display: flex;
+      }
+
+      .search-bar input {
+        flex: 1;
+        padding: 12px 15px;
+        border: none;
+        border-radius: 4px 0 0 4px;
+        font-size: 16px;
+      }
+
+      .search-bar button {
+        background-color: var(--bangalore-orange);
+        color: var(--white);
+        border: none;
+        padding: 0 20px;
+        border-radius: 0 4px 4px 0;
+        cursor: pointer;
+      }
+
+      /* Real-time indicators */
+      .real-time-indicator {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        background-color: var(--online);
+        border-radius: 50%;
+        margin-right: 5px;
+        animation: pulse 2s infinite;
+      }
+
+      @keyframes pulse {
+        0% {
+          transform: scale(0.95);
+          box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.7);
+        }
+        70% {
+          transform: scale(1);
+          box-shadow: 0 0 0 10px rgba(76, 175, 80, 0);
+        }
+        100% {
+          transform: scale(0.95);
+          box-shadow: 0 0 0 0 rgba(76, 175, 80, 0);
+        }
+      }
+
+      /* Bangalore Areas Section */
+      .areas {
+        padding: 40px 0;
+        background-color: var(--white);
+      }
+
+      .areas-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        gap: 15px;
+      }
+
+      .area-card {
+        background-color: var(--light);
+        padding: 15px;
+        border-radius: 8px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s;
+        border: 2px solid transparent;
+      }
+
+      .area-card:hover {
+        transform: translateY(-3px);
+        border-color: var(--bangalore-green);
+      }
+
+      .area-card.active {
+        background-color: var(--bangalore-green);
+        color: white;
+      }
+
+      .area-card i {
+        font-size: 24px;
+        margin-bottom: 10px;
+        color: var(--bangalore-green);
+      }
+
+      .area-card.active i {
+        color: white;
+      }
+
+      /* Features Section */
+      .features {
+        padding: 60px 0;
+        background-color: var(--light);
+      }
+
+      .section-title {
+        text-align: center;
+        margin-bottom: 40px;
+      }
+
+      .section-title h2 {
+        font-size: 32px;
+        color: var(--bangalore-green);
+        margin-bottom: 10px;
+      }
+
+      .section-title p {
+        color: var(--gray);
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 30px;
+      }
+
+      .feature-card {
+        background-color: var(--white);
+        padding: 30px;
+        border-radius: 8px;
+        text-align: center;
+        transition: transform 0.3s;
+        box-shadow: var(--shadow);
+      }
+
+      .feature-card:hover {
+        transform: translateY(-5px);
+      }
+
+      .feature-card i {
+        font-size: 40px;
+        color: var(--bangalore-green);
+        margin-bottom: 20px;
+      }
+
+      .feature-card h3 {
+        margin-bottom: 15px;
+        color: var(--bangalore-green);
+      }
+
+      /* Products Section */
+      .products {
+        padding: 60px 0;
+      }
+
+      .products-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+      }
+
+      .categories {
+        display: flex;
+        gap: 15px;
+        overflow-x: auto;
+        padding-bottom: 10px;
+      }
+
+      .category-btn {
+        padding: 8px 16px;
+        background-color: var(--light);
+        border: none;
+        border-radius: 20px;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+
+      .category-btn.active {
+        background-color: var(--bangalore-green);
+        color: var(--white);
+      }
+
+      .products-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 25px;
+      }
+
+      .product-card {
+        background-color: var(--white);
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        transition: transform 0.3s;
+      }
+
+      .product-card:hover {
+        transform: translateY(-5px);
+      }
+
+      .product-image {
+        height: 180px;
+        background-color: #e0e0e0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--gray);
+        position: relative;
+      }
+
+      .product-info {
+        padding: 20px;
+      }
+
+      .product-info h3 {
+        margin-bottom: 10px;
+      }
+
+      .product-meta {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 15px;
+        color: var(--gray);
+        font-size: 14px;
+      }
+
+      .farmer-status {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .status-indicator {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+      }
+
+      .status-online {
+        background-color: var(--online);
+      }
+
+      .status-offline {
+        background-color: var(--offline);
+      }
+
+      .product-price {
+        font-weight: bold;
+        color: var(--bangalore-green);
+        font-size: 18px;
+        margin-bottom: 15px;
+      }
+
+      .product-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .stock-status {
+        font-size: 12px;
+        padding: 4px 8px;
+        border-radius: 4px;
+        background-color: #e8f5e9;
+        color: var(--bangalore-green);
+      }
+
+      .stock-status.low {
+        background-color: #ffebee;
+        color: #f44336;
+      }
+
+      .stock-status.out {
+        background-color: #f5f5f5;
+        color: var(--gray);
+      }
+
+      /* Farmers Section */
+      .farmers {
+        padding: 60px 0;
+        background-color: var(--light);
+      }
+
+      .farmers-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 25px;
+      }
+
+      .farmer-card {
+        background-color: var(--white);
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        transition: transform 0.3s;
+      }
+
+      .farmer-card:hover {
+        transform: translateY(-5px);
+      }
+
+      .farmer-header {
+        padding: 20px;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        border-bottom: 1px solid #e0e0e0;
+      }
+
+      .farmer-avatar {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background-color: var(--bangalore-green);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 24px;
+      }
+
+      .farmer-info h3 {
+        margin-bottom: 5px;
+      }
+
+      .farmer-location {
+        color: var(--gray);
+        font-size: 14px;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .farmer-distance {
+        font-size: 12px;
+        background: #e8f5e9;
+        padding: 2px 8px;
+        border-radius: 10px;
+        color: var(--bangalore-green);
+      }
+
+      .farmer-stats {
+        display: flex;
+        justify-content: space-around;
+        padding: 15px;
+        background-color: #f9f9f9;
+      }
+
+      .stat {
+        text-align: center;
+      }
+
+      .stat-value {
+        font-weight: bold;
+        font-size: 18px;
+        color: var(--bangalore-green);
+      }
+
+      .stat-label {
+        font-size: 12px;
+        color: var(--gray);
+      }
+
+      .farmer-actions {
+        padding: 15px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      /* How It Works Section */
+      .how-it-works {
+        padding: 60px 0;
+        background-color: var(--white);
+      }
+
+      .steps {
+        display: flex;
+        justify-content: space-between;
+        max-width: 900px;
+        margin: 0 auto;
+        position: relative;
+      }
+
+      .steps::before {
+        content: "";
+        position: absolute;
+        top: 40px;
+        left: 10%;
+        right: 10%;
+        height: 3px;
+        background-color: var(--bangalore-green);
+        z-index: 1;
+      }
+
+      .step {
+        text-align: center;
+        position: relative;
+        z-index: 2;
+        flex: 1;
+      }
+
+      .step-number {
+        width: 80px;
+        height: 80px;
+        background-color: var(--bangalore-green);
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 32px;
+        font-weight: bold;
+        margin: 0 auto 20px;
+      }
+
+      .step h3 {
+        margin-bottom: 10px;
+        color: var(--bangalore-green);
+      }
+
+      /* Footer */
+      footer {
+        background-color: var(--bangalore-green);
+        color: var(--white);
+        padding: 60px 0 20px;
+      }
+
+      .footer-content {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 40px;
+        margin-bottom: 40px;
+      }
+
+      .footer-column h3 {
+        margin-bottom: 20px;
+        font-size: 18px;
+      }
+
+      .footer-column ul {
+        list-style: none;
+      }
+
+      .footer-column ul li {
+        margin-bottom: 10px;
+      }
+
+      .footer-column a {
+        color: #e0e0e0;
+        text-decoration: none;
+        transition: color 0.3s;
+      }
+
+      .footer-column a:hover {
+        color: var(--white);
+      }
+
+      .social-links {
+        display: flex;
+        gap: 15px;
+        margin-top: 20px;
+      }
+
+      .social-links a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        background-color: rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+        transition: background-color 0.3s;
+      }
+
+      .social-links a:hover {
+        background-color: var(--bangalore-orange);
+      }
+
+      .copyright {
+        text-align: center;
+        padding-top: 20px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        font-size: 14px;
+        color: #e0e0e0;
+      }
+
+      /* Order Modal */
+      .order-modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+        z-index: 1000;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .order-modal-content {
+        background-color: var(--white);
+        padding: 30px;
+        border-radius: 8px;
+        width: 100%;
+        max-width: 500px;
+        box-shadow: var(--shadow);
+        max-height: 90vh;
+        overflow-y: auto;
+      }
+
+      .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+      }
+
+      .modal-header h2 {
+        color: var(--bangalore-green);
+      }
+
+      .close-modal {
+        background: none;
+        border: none;
+        font-size: 24px;
+        cursor: pointer;
+        color: var(--gray);
+      }
+
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        .header-content {
+          flex-direction: column;
+          gap: 15px;
+        }
+
+        nav ul {
+          gap: 15px;
+        }
+
+        .hero h2 {
+          font-size: 32px;
+        }
+
+        .products-header {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 15px;
+        }
+
+        .areas-grid {
+          grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+        }
+
+        .steps {
+          flex-direction: column;
+          gap: 30px;
+        }
+
+        .steps::before {
+          display: none;
+        }
+      }
+
+      /* Loading Spinner */
+      .spinner {
+        border: 4px solid rgba(0, 0, 0, 0.1);
+        border-left-color: var(--bangalore-green);
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        animation: spin 1s linear infinite;
+        margin: 20px auto;
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .whatsapp-float {
+        position: fixed;
+        bottom: 20px;
+        left: 20px;
+        background-color: #25d366;
+        color: white;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: var(--shadow);
+        z-index: 1000;
+        font-size: 24px;
+      }
+
+      .location-modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+        z-index: 1000;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .location-modal-content {
+        background-color: var(--white);
+        padding: 30px;
+        border-radius: 8px;
+        width: 100%;
+        max-width: 500px;
+        box-shadow: var(--shadow);
+      }
+
+      .location-options {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+        gap: 10px;
+        margin-top: 20px;
+      }
+
+      .location-option {
+        padding: 10px;
+        border: 1px solid #e0e0e0;
+        border-radius: 4px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+
+      .location-option:hover {
+        background-color: #f0f8f0;
+        border-color: var(--bangalore-green);
+      }
+
+      .location-option.active {
+        background-color: var(--bangalore-green);
+        color: white;
+        border-color: var(--bangalore-green);
+      }
+
+      .contact-info {
+        background: #f0f8f0;
+        padding: 15px;
+        border-radius: 8px;
+        margin-top: 20px;
+      }
+
+      .contact-info h4 {
+        margin-bottom: 10px;
+        color: var(--bangalore-green);
+      }
+
+      .contact-details {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .contact-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .contact-item i {
+        color: var(--bangalore-green);
+        width: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <div class="container">
+        <div class="header-content">
+          <div class="logo">
+            <i class="fas fa-leaf"></i>
+            <h1>GreenBite <span>Loop</span></h1>
+          </div>
+          <div class="location-selector" id="locationSelector">
+            <i class="fas fa-map-marker-alt"></i>
+            <span id="currentLocation">Select Your Area</span>
+            <i class="fas fa-chevron-down"></i>
+          </div>
+          <nav>
+            <ul>
+              <li><a href="#" class="active">Home</a></li>
+              <li><a href="#products">Products</a></li>
+              <li><a href="#farmers">Farmers</a></li>
+              <li><a href="#how-it-works">How It Works</a></li>
+            </ul>
+          </nav>
+          <div class="user-actions">
+            <!-- No login button - completely login-free -->
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <h2>Fresh Organic Produce From Bangalore's Local Farmers</h2>
+        <p>
+          Connect directly with farmers in your area. No signup, no app download
+          needed. Just fresh food straight from farm to family.
+        </p>
+        <div class="search-bar">
+          <input
+            type="text"
+            placeholder="Search for vegetables, fruits, dairy in your area..."
+          />
+          <button><i class="fas fa-search"></i></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bangalore Areas Section -->
+    <section class="areas">
+      <div class="container">
+        <div class="section-title">
+          <h2>Browse by Bangalore Area</h2>
+          <p>Select your area to find farmers nearby</p>
+        </div>
+        <div class="areas-grid" id="areasGrid">
+          <!-- Areas will be populated by JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+      <div class="container">
+        <div class="section-title">
+          <h2>Why Choose GreenBite Loop</h2>
+          <p>Simple, direct connection between you and local farmers</p>
+        </div>
+        <div class="features-grid">
+          <div class="feature-card">
+            <i class="fas fa-user-check"></i>
+            <h3>No Signup Required</h3>
+            <p>
+              Start ordering immediately without creating any account. Perfect
+              for everyone.
+            </p>
+          </div>
+          <div class="feature-card">
+            <i class="fas fa-phone-alt"></i>
+            <h3>Call Directly</h3>
+            <p>
+              Contact farmers directly by phone. No smartphone or app needed.
+            </p>
+          </div>
+          <div class="feature-card">
+            <i class="fas fa-rupee-sign"></i>
+            <h3>Cash on Delivery</h3>
+            <p>
+              Pay directly to farmers when you receive your order. No online
+              payments.
+            </p>
+          </div>
+          <div class="feature-card">
+            <i class="fas fa-truck"></i>
+            <h3>Local & Fresh</h3>
+            <p>
+              Get the freshest produce from farmers in your Bangalore
+              neighborhood.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products" id="products">
+      <div class="container">
+        <div class="products-header">
+          <div class="section-title">
+            <h2>Fresh From Our Farms</h2>
+            <p>
+              <span class="real-time-indicator"></span> Live inventory updates
+              from local farmers
+            </p>
+          </div>
+        </div>
+        <div class="categories">
+          <button class="category-btn active" data-category="all">
+            All Products
+          </button>
+          <button class="category-btn" data-category="Vegetables">
+            Vegetables
+          </button>
+          <button class="category-btn" data-category="Fruits">Fruits</button>
+          <button class="category-btn" data-category="Dairy & Eggs">
+            Dairy & Eggs
+          </button>
+          <button class="category-btn" data-category="Grains">Grains</button>
+          <button class="category-btn" data-category="Herbs">Herbs</button>
+        </div>
+        <div class="products-grid" id="productsGrid">
+          <div class="spinner"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Farmers Section -->
+    <section class="farmers" id="farmers">
+      <div class="container">
+        <div class="section-title">
+          <h2>Our Local Farmers</h2>
+          <p>
+            Connect directly with these trusted organic farmers in Bangalore
+          </p>
+        </div>
+        <div class="farmers-grid" id="farmersGrid">
+          <div class="spinner"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="how-it-works" id="how-it-works">
+      <div class="container">
+        <div class="section-title">
+          <h2>How It Works</h2>
+          <p>Simple steps to get fresh produce from local farmers</p>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <div class="step-number">1</div>
+            <h3>Select Your Area</h3>
+            <p>Choose your Bangalore locality to find farmers nearby</p>
+          </div>
+          <div class="step">
+            <div class="step-number">2</div>
+            <h3>Browse Products</h3>
+            <p>Check available fresh produce from local farmers</p>
+          </div>
+          <div class="step">
+            <div class="step-number">3</div>
+            <h3>Contact Farmer</h3>
+            <p>Call or WhatsApp the farmer directly</p>
+          </div>
+          <div class="step">
+            <div class="step-number">4</div>
+            <h3>Place Order</h3>
+            <p>Confirm your order and arrange pickup/delivery</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WhatsApp Float Button -->
+    <div class="whatsapp-float">
+      <i class="fab fa-whatsapp"></i>
+    </div>
+
+    <!-- Location Modal -->
+    <div class="location-modal" id="locationModal">
+      <div class="location-modal-content">
+        <div class="modal-header">
+          <h2>Select Your Bangalore Area</h2>
+          <button class="close-modal" id="closeLocationModal">&times;</button>
+        </div>
+        <p>Choose your locality to find farmers in your area:</p>
+        <div class="location-options" id="locationOptions">
+          <!-- Location options will be populated by JavaScript -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Order Modal -->
+    <div class="order-modal" id="orderModal">
+      <div class="order-modal-content">
+        <div class="modal-header">
+          <h2>Contact Farmer</h2>
+          <button class="close-modal" id="closeOrderModal">&times;</button>
+        </div>
+        <div id="orderModalContent">
+          <!-- Order content will be populated by JavaScript -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-column">
+            <h3>GreenBite Loop</h3>
+            <p>
+              Connecting Bangalore families directly with local farmers for
+              fresh, organic produce.
+            </p>
+            <div class="social-links">
+              <a href="#"><i class="fab fa-facebook-f"></i></a>
+              <a href="+91 7483181936"><i class="fab fa-whatsapp"></i></a>
+              <a href="#"><i class="fas fa-phone-alt"></i></a>
+            </div>
+          </div>
+          <div class="footer-column">
+            <h3>Quick Links</h3>
+            <ul>
+              <li><a href="#">Home</a></li>
+              <li><a href="#products">Products</a></li>
+              <li><a href="#farmers">Farmers</a></li>
+              <li><a href="#how-it-works">How It Works</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h3>For Farmers</h3>
+            <ul>
+              <li><a href="#">Join Our Network</a></li>
+              <li><a href="#">Farmer Resources</a></li>
+              <li><a href="#">Contact Support</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h3>Contact Info</h3>
+            <ul>
+              <li>
+                <i class="fas fa-map-marker-alt"></i> Bangalore, Karnataka
+              </li>
+              <li>
+                <i class="fas fa-phone"></i> +91 7483181936 and 6360741400
+              </li>
+              <li>
+                <i class="fas fa-envelope"></i> sshrimitranetworks@gmail.com
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="copyright">
+          <p>
+            &copy; Shrimitra Networks GreenBite Loop. All rights reserved. |
+            Connecting Bangalore Families & Farmers Directly
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Bangalore areas data
+      const bangaloreAreas = [
+        { id: "whitefield", name: "Whitefield", icon: "fas fa-building" },
+        { id: "koramangala", name: "Koramangala", icon: "fas fa-home" },
+        { id: "indiranagar", name: "Indiranagar", icon: "fas fa-tree" },
+        { id: "jayanagar", name: "Jayanagar", icon: "fas fa-store" },
+        { id: "hsr", name: "HSR Layout", icon: "fas fa-city" },
+        { id: "btm", name: "BTM Layout", icon: "fas fa-road" },
+        { id: "marathahalli", name: "Marathahalli", icon: "fas fa-industry" },
+        {
+          id: "electronic-city",
+          name: "Electronic City",
+          icon: "fas fa-laptop",
+        },
+        { id: "malleshwaram", name: "Malleshwaram", icon: "fas fa-temple" },
+        { id: "rajajinagar", name: "Rajajinagar", icon: "fas fa-landmark" },
+        { id: "yeshwanthpur", name: "Yeshwanthpur", icon: "fas fa-train" },
+        { id: "hebbal", name: "Hebbal", icon: "fas fa-lake" },
+      ];
+
+      // Farmers data with accurate Bangalore locations
+      const farmers = [
+        {
+          id: "farmer1",
+          name: "Ramesh Kumar",
+          farmName: "Green Valley Organic Farm",
+          location: "Whitefield",
+          phone: "+91 98765 43210",
+          whatsapp: "+91 98765 43210",
+          area: "whitefield",
+          products: 15,
+          rating: 4.8,
+          orders: 120,
+          description:
+            "Specializing in organic vegetables and fruits grown using traditional methods.",
+          available: true,
+        },
+        {
+          id: "farmer2",
+          name: "Priya Sharma",
+          farmName: "Fresh Harvest Farms",
+          location: "Koramangala",
+          phone: "+91 87654 32109",
+          whatsapp: "+91 87654 32109",
+          area: "koramangala",
+          products: 12,
+          rating: 4.7,
+          orders: 95,
+          description:
+            "Family-owned farm providing fresh dairy products and organic vegetables.",
+          available: true,
+        },
+        {
+          id: "farmer3",
+          name: "Suresh Reddy",
+          farmName: "Naturally Grown Organics",
+          location: "Indiranagar",
+          phone: "+91 76543 21098",
+          whatsapp: "+91 76543 21098",
+          area: "indiranagar",
+          products: 18,
+          rating: 4.9,
+          orders: 150,
+          description:
+            "Premium organic produce with focus on heirloom varieties.",
+          available: true,
+        },
+        {
+          id: "farmer4",
+          name: "Anita Das",
+          farmName: "Das Family Farm",
+          location: "Jayanagar",
+          phone: "+91 65432 10987",
+          whatsapp: "+91 65432 10987",
+          area: "jayanagar",
+          products: 10,
+          rating: 4.6,
+          orders: 80,
+          description:
+            "Small-scale organic farming with emphasis on seasonal vegetables.",
+          available: true,
+        },
+        {
+          id: "farmer5",
+          name: "Pranava",
+          farmName: "City Greens",
+          location: "HSR Layout",
+          phone: "+91 94321 09876",
+          whatsapp: "+91 94321 09876",
+          area: "hsr",
+          products: 14,
+          rating: 4.7,
+          orders: 110,
+          description:
+            "Urban farming specialist with fresh herbs and microgreens.",
+          available: true,
+        },
+        {
+          id: "farmer6",
+          name: "Lakshmi Nair",
+          farmName: "Nair Organic Gardens",
+          location: "BTM Layout",
+          phone: "+91 83210 98765",
+          whatsapp: "+91 83210 98765",
+          area: "btm",
+          products: 11,
+          rating: 4.5,
+          orders: 75,
+          description:
+            "Traditional organic farming methods passed through generations.",
+          available: true,
+        },
+      ];
+
+      // Products data with accurate Bangalore locations
+      const products = [
+        {
+          id: "product1",
+          name: "Organic Tomatoes",
+          farmer: "Ramesh Kumar",
+          farmerId: "farmer1",
+          price: "₹40/kg",
+          emoji: "🍅",
+          category: "Vegetables",
+          stock: "In Stock",
+          area: "whitefield",
+          farmerOnline: true,
+          description:
+            "Fresh, juicy organic tomatoes grown without pesticides.",
+        },
+        {
+          id: "product2",
+          name: "Fresh Carrots",
+          farmer: "Ramesh Kumar",
+          farmerId: "farmer1",
+          price: "₹35/kg",
+          emoji: "🥕",
+          category: "Vegetables",
+          stock: "In Stock",
+          area: "whitefield",
+          farmerOnline: true,
+          description: "Sweet and crunchy organic carrots, rich in vitamins.",
+        },
+        {
+          id: "product3",
+          name: "Organic Apples",
+          farmer: "Priya Sharma",
+          farmerId: "farmer2",
+          price: "₹120/kg",
+          emoji: "🍎",
+          category: "Fruits",
+          stock: "Low Stock",
+          area: "koramangala",
+          farmerOnline: true,
+          description: "Crisp organic apples from our orchard.",
+        },
+        {
+          id: "product4",
+          name: "Free-Range Eggs",
+          farmer: "Priya Sharma",
+          farmerId: "farmer2",
+          price: "₹80/dozen",
+          emoji: "🥚",
+          category: "Dairy & Eggs",
+          stock: "In Stock",
+          area: "koramangala",
+          farmerOnline: true,
+          description: "Fresh eggs from free-range, happy chickens.",
+        },
+        {
+          id: "product5",
+          name: "Organic Spinach",
+          farmer: "Suresh Reddy",
+          farmerId: "farmer3",
+          price: "₹30/bunch",
+          emoji: "🍃",
+          category: "Vegetables",
+          stock: "In Stock",
+          area: "indiranagar",
+          farmerOnline: true,
+          description:
+            "Tender organic spinach leaves, perfect for salads and cooking.",
+        },
+        {
+          id: "product6",
+          name: "Organic Strawberries",
+          farmer: "Suresh Reddy",
+          farmerId: "farmer3",
+          price: "₹200/kg",
+          emoji: "🍓",
+          category: "Fruits",
+          stock: "In Stock",
+          area: "indiranagar",
+          farmerOnline: true,
+          description: "Sweet, juicy organic strawberries, freshly picked.",
+        },
+        {
+          id: "product7",
+          name: "Fresh Potatoes",
+          farmer: "Anita Das",
+          farmerId: "farmer4",
+          price: "₹25/kg",
+          emoji: "🥔",
+          category: "Vegetables",
+          stock: "In Stock",
+          area: "jayanagar",
+          farmerOnline: true,
+          description: "Organic potatoes, great for all your cooking needs.",
+        },
+        {
+          id: "product8",
+          name: "Fresh Coriander",
+          farmer: "Mohammed Ali",
+          farmerId: "farmer5",
+          price: "₹10/bunch",
+          emoji: "🌿",
+          category: "Herbs",
+          stock: "In Stock",
+          area: "hsr",
+          farmerOnline: true,
+          description: "Aromatic fresh coriander, perfect for garnishing.",
+        },
+        {
+          id: "product9",
+          name: "Organic Brown Rice",
+          farmer: "Lakshmi Nair",
+          farmerId: "farmer6",
+          price: "₹60/kg",
+          emoji: "🍚",
+          category: "Grains",
+          stock: "In Stock",
+          area: "btm",
+          farmerOnline: true,
+          description: "Nutritious organic brown rice, rich in fiber.",
+        },
+        {
+          id: "product10",
+          name: "Organic Milk",
+          farmer: "Priya Sharma",
+          farmerId: "farmer2",
+          price: "₹50/liter",
+          emoji: "🥛",
+          category: "Dairy & Eggs",
+          stock: "Low Stock",
+          area: "koramangala",
+          farmerOnline: true,
+          description: "Fresh organic milk from grass-fed cows.",
+        },
+      ];
+
+      // DOM elements
+      const productsGrid = document.getElementById("productsGrid");
+      const farmersGrid = document.getElementById("farmersGrid");
+      const areasGrid = document.getElementById("areasGrid");
+      const locationSelector = document.getElementById("locationSelector");
+      const currentLocation = document.getElementById("currentLocation");
+      const locationModal = document.getElementById("locationModal");
+      const closeLocationModal = document.getElementById("closeLocationModal");
+      const locationOptions = document.getElementById("locationOptions");
+      const orderModal = document.getElementById("orderModal");
+      const closeOrderModal = document.getElementById("closeOrderModal");
+      const orderModalContent = document.getElementById("orderModalContent");
+      const categoryButtons = document.querySelectorAll(".category-btn");
+      const whatsappFloat = document.querySelector(".whatsapp-float");
+
+      // Global state
+      let selectedArea = null;
+      let selectedCategory = "all";
+
+      // Initialize the app
+      function init() {
+        setupEventListeners();
+        renderAreas();
+        renderProducts(products);
+        renderFarmers(farmers);
+        simulateRealTimeUpdates();
+      }
+
+      // Setup event listeners
+      function setupEventListeners() {
+        // Location selector
+        locationSelector.addEventListener("click", () => {
+          locationModal.style.display = "flex";
+        });
+
+        closeLocationModal.addEventListener("click", () => {
+          locationModal.style.display = "none";
+        });
+
+        // Order modal
+        closeOrderModal.addEventListener("click", () => {
+          orderModal.style.display = "none";
+        });
+
+        // Category filters
+        categoryButtons.forEach((button) => {
+          button.addEventListener("click", () => {
+            // Remove active class from all buttons
+            categoryButtons.forEach((btn) => btn.classList.remove("active"));
+            // Add active class to clicked button
+            button.classList.add("active");
+
+            // Filter products
+            selectedCategory = button.getAttribute("data-category");
+            filterProducts();
+          });
+        });
+
+        // WhatsApp float button
+        whatsappFloat.addEventListener("click", () => {
+          const phoneNumber = "+919876543210"; // Replace with actual support number
+          const message =
+            "Hello, I'm interested in GreenBite Loop. Can you provide more information?";
+          const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(
+            message
+          )}`;
+          window.open(url, "_blank");
+        });
+
+        // Close modals when clicking outside
+        window.addEventListener("click", (e) => {
+          if (e.target === locationModal) {
+            locationModal.style.display = "none";
+          }
+          if (e.target === orderModal) {
+            orderModal.style.display = "none";
+          }
+        });
+      }
+
+      // Render Bangalore areas
+      function renderAreas() {
+        areasGrid.innerHTML = "";
+
+        bangaloreAreas.forEach((area) => {
+          const areaCard = document.createElement("div");
+          areaCard.className = "area-card";
+          areaCard.setAttribute("data-area", area.id);
+          areaCard.innerHTML = `
+                    <i class="${area.icon}"></i>
+                    <h3>${area.name}</h3>
+                `;
+
+          areaCard.addEventListener("click", () => {
+            selectArea(area.id, area.name);
+          });
+
+          areasGrid.appendChild(areaCard);
+        });
+
+        // Also render in location modal
+        locationOptions.innerHTML = "";
+        bangaloreAreas.forEach((area) => {
+          const locationOption = document.createElement("div");
+          locationOption.className = "location-option";
+          locationOption.setAttribute("data-area", area.id);
+          locationOption.textContent = area.name;
+
+          locationOption.addEventListener("click", () => {
+            selectArea(area.id, area.name);
+            locationModal.style.display = "none";
+          });
+
+          locationOptions.appendChild(locationOption);
+        });
+      }
+
+      // Select area function
+      function selectArea(areaId, areaName) {
+        selectedArea = areaId;
+        currentLocation.textContent = areaName;
+
+        // Update active area card
+        document.querySelectorAll(".area-card").forEach((card) => {
+          if (card.getAttribute("data-area") === areaId) {
+            card.classList.add("active");
+          } else {
+            card.classList.remove("active");
+          }
+        });
+
+        // Update active location option
+        document.querySelectorAll(".location-option").forEach((option) => {
+          if (option.getAttribute("data-area") === areaId) {
+            option.classList.add("active");
+          } else {
+            option.classList.remove("active");
+          }
+        });
+
+        // Filter products and farmers
+        filterProducts();
+        filterFarmers();
+      }
+
+      // Filter products based on selected area and category
+      function filterProducts() {
+        let filteredProducts = products;
+
+        // Filter by area if selected
+        if (selectedArea) {
+          filteredProducts = filteredProducts.filter(
+            (product) => product.area === selectedArea
+          );
+        }
+
+        // Filter by category if not "all"
+        if (selectedCategory !== "all") {
+          filteredProducts = filteredProducts.filter(
+            (product) => product.category === selectedCategory
+          );
+        }
+
+        renderProducts(filteredProducts);
+      }
+
+      // Filter farmers based on selected area
+      function filterFarmers() {
+        let filteredFarmers = farmers;
+
+        // Filter by area if selected
+        if (selectedArea) {
+          filteredFarmers = filteredFarmers.filter(
+            (farmer) => farmer.area === selectedArea
+          );
+        }
+
+        renderFarmers(filteredFarmers);
+      }
+
+      // Render products to the grid
+      function renderProducts(productsToRender) {
+        productsGrid.innerHTML = "";
+
+        if (productsToRender.length === 0) {
+          productsGrid.innerHTML =
+            "<p>No products found in this category/area.</p>";
+          return;
+        }
+
+        productsToRender.forEach((product) => {
+          const productCard = document.createElement("div");
+          productCard.className = "product-card";
+          productCard.innerHTML = `
+                    <div class="product-image">
+                        <span style="font-size: 60px;">${
+                          product.emoji || "🌱"
+                        }</span>
+                        <div class="stock-status ${getStockStatusClass(
+                          product.stock
+                        )}">${product.stock}</div>
+                    </div>
+                    <div class="product-info">
+                        <h3>${product.name}</h3>
+                        <div class="product-meta">
+                            <div class="farmer-status">
+                                <div class="status-indicator ${
+                                  product.farmerOnline
+                                    ? "status-online"
+                                    : "status-offline"
+                                }"></div>
+                                <span>${product.farmer}</span>
+                            </div>
+                        </div>
+                        <div class="product-price">${product.price}</div>
+                        <div class="product-actions">
+                            <button class="btn btn-primary" onclick="contactFarmer('${
+                              product.farmerId
+                            }')">Contact Farmer</button>
+                            <button class="btn btn-outline" onclick="viewProductDetails('${
+                              product.id
+                            }')">Details</button>
+                        </div>
+                    </div>
+                `;
+          productsGrid.appendChild(productCard);
+        });
+      }
+
+      // Render farmers to the grid
+      function renderFarmers(farmersToRender) {
+        farmersGrid.innerHTML = "";
+
+        if (farmersToRender.length === 0) {
+          farmersGrid.innerHTML = "<p>No farmers found in this area.</p>";
+          return;
+        }
+
+        farmersToRender.forEach((farmer) => {
+          const farmerCard = document.createElement("div");
+          farmerCard.className = "farmer-card";
+          farmerCard.innerHTML = `
+                    <div class="farmer-header">
+                        <div class="farmer-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="farmer-info">
+                            <h3>${farmer.name}</h3>
+                            <div class="farmer-location">
+                                <i class="fas fa-map-marker-alt"></i> ${
+                                  farmer.location
+                                }
+                                <span class="farmer-distance">${getRandomDistance()} km</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="farmer-stats">
+                        <div class="stat">
+                            <div class="stat-value">${farmer.products}</div>
+                            <div class="stat-label">Products</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">${farmer.rating}</div>
+                            <div class="stat-label">Rating</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">${farmer.orders}</div>
+                            <div class="stat-label">Orders</div>
+                        </div>
+                    </div>
+                    <div class="farmer-actions">
+                        <button class="btn btn-primary" onclick="contactFarmer('${
+                          farmer.id
+                        }')">Contact Farmer</button>
+                        <button class="btn btn-outline" onclick="viewFarmerProducts('${
+                          farmer.id
+                        }')">View Products</button>
+                    </div>
+                `;
+          farmersGrid.appendChild(farmerCard);
+        });
+      }
+
+      // Get stock status class
+      function getStockStatusClass(stock) {
+        if (stock === "In Stock") return "";
+        if (stock === "Low Stock") return "low";
+        if (stock === "Out of Stock") return "out";
+        return "";
+      }
+
+      // Generate random distance (for demo purposes)
+      function getRandomDistance() {
+        return (Math.random() * 5 + 1).toFixed(1);
+      }
+
+      // Contact farmer function
+      function contactFarmer(farmerId) {
+        const farmer = farmers.find((f) => f.id === farmerId);
+        if (!farmer) return;
+
+        orderModalContent.innerHTML = `
+                <div class="contact-info">
+                    <h4>Contact ${farmer.name}</h4>
+                    <p>${farmer.farmName} - ${farmer.location}</p>
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span><strong>Call:</strong> <a href="tel:${farmer.phone}">${farmer.phone}</a></span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fab fa-whatsapp"></i>
+                            <span><strong>WhatsApp:</strong> <a href="https://wa.me/${farmer.whatsapp}" target="_blank">Message on WhatsApp</a></span>
+                        </div>
+                    </div>
+                </div>
+                <p style="margin-top: 20px;">${farmer.description}</p>
+                <div style="margin-top: 20px;">
+                    <h4>How to Order:</h4>
+                    <ol style="margin-left: 20px; margin-top: 10px;">
+                        <li>Call or WhatsApp the farmer directly</li>
+                        <li>Tell them you found them on GreenBite Loop</li>
+                        <li>Confirm product availability and prices</li>
+                        <li>Arrange pickup or delivery directly with the farmer</li>
+                        <li>Pay in cash when you receive your order</li>
+                    </ol>
+                </div>
+            `;
+
+        orderModal.style.display = "flex";
+      }
+
+      // View farmer products
+      function viewFarmerProducts(farmerId) {
+        const farmer = farmers.find((f) => f.id === farmerId);
+        if (!farmer) return;
+
+        const farmerProducts = products.filter((p) => p.farmerId === farmerId);
+
+        // Update category filter to show only this farmer's products
+        categoryButtons.forEach((btn) => btn.classList.remove("active"));
+        document
+          .querySelector('.category-btn[data-category="all"]')
+          .classList.add("active");
+        selectedCategory = "all";
+
+        // Select the farmer's area
+        selectArea(farmer.area, farmer.location);
+
+        // Render only this farmer's products
+        renderProducts(farmerProducts);
+
+        // Scroll to products section
+        document
+          .getElementById("products")
+          .scrollIntoView({ behavior: "smooth" });
+      }
+
+      // View product details
+      function viewProductDetails(productId) {
+        const product = products.find((p) => p.id === productId);
+        if (!product) return;
+
+        const farmer = farmers.find((f) => f.id === product.farmerId);
+
+        orderModalContent.innerHTML = `
+                <div class="product-details">
+                    <div style="text-align: center; margin-bottom: 20px;">
+                        <span style="font-size: 80px;">${
+                          product.emoji || "🌱"
+                        }</span>
+                    </div>
+                    <h3>${product.name}</h3>
+                    <p><strong>Farmer:</strong> ${product.farmer}</p>
+                    <p><strong>Price:</strong> ${product.price}</p>
+                    <p><strong>Availability:</strong> <span class="stock-status ${getStockStatusClass(
+                      product.stock
+                    )}">${product.stock}</span></p>
+                    <p><strong>Description:</strong> ${product.description}</p>
+                    
+                    <div class="contact-info" style="margin-top: 20px;">
+                        <h4>Contact Farmer</h4>
+                        <div class="contact-details">
+                            <div class="contact-item">
+                                <i class="fas fa-phone"></i>
+                                <span><a href="tel:${farmer.phone}">${
+          farmer.phone
+        }</a></span>
+                            </div>
+                            <div class="contact-item">
+                                <i class="fab fa-whatsapp"></i>
+                                <span><a href="https://wa.me/${
+                                  farmer.whatsapp
+                                }" target="_blank">Message on WhatsApp</a></span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 20px;">
+                        <h4>How to Order:</h4>
+                        <ol style="margin-left: 20px; margin-top: 10px;">
+                            <li>Call or WhatsApp ${farmer.name} directly</li>
+                            <li>Mention you're interested in ${
+                              product.name
+                            }</li>
+                            <li>Confirm availability and quantity</li>
+                            <li>Arrange pickup or delivery directly</li>
+                            <li>Pay in cash when you receive your order</li>
+                        </ol>
+                    </div>
+                </div>
+            `;
+
+        orderModal.style.display = "flex";
+      }
+
+      // Simulate real-time updates
+      function simulateRealTimeUpdates() {
+        // Simulate stock changes
+        setInterval(() => {
+          if (products.length > 0) {
+            const randomIndex = Math.floor(Math.random() * products.length);
+            const product = products[randomIndex];
+
+            // Update stock status randomly
+            const stockOptions = ["In Stock", "Low Stock", "Out of Stock"];
+            const randomStock =
+              stockOptions[Math.floor(Math.random() * stockOptions.length)];
+
+            // Update product stock
+            product.stock = randomStock;
+
+            // Re-render products if they're currently displayed
+            filterProducts();
+
+            // Show notification for significant changes
+            if (randomStock === "Low Stock" || randomStock === "Out of Stock") {
+              showNotification(
+                `${product.name} is now ${randomStock.toLowerCase()}`
+              );
+            }
+          }
+        }, 15000);
+
+        // Simulate farmer online status changes
+        setInterval(() => {
+          if (products.length > 0) {
+            const randomIndex = Math.floor(Math.random() * products.length);
+            const product = products[randomIndex];
+
+            // Toggle online status
+            product.farmerOnline = !product.farmerOnline;
+
+            // Re-render products if they're currently displayed
+            filterProducts();
+          }
+        }, 20000);
+      }
+
+      // Show notification
+      function showNotification(message, type = "success") {
+        // Create notification element
+        const notification = document.createElement("div");
+        notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background-color: ${
+                  type === "success" ? "var(--bangalore-green)" : "#f44336"
+                };
+                color: white;
+                padding: 15px 20px;
+                border-radius: 4px;
+                box-shadow: var(--shadow);
+                z-index: 1000;
+                animation: slideIn 0.3s ease-out;
+                max-width: 300px;
+            `;
+        notification.innerHTML = `
+                <span class="real-time-indicator"></span> ${message}
+            `;
+
+        document.body.appendChild(notification);
+
+        // Remove after 3 seconds
+        setTimeout(() => {
+          notification.style.animation = "slideOut 0.3s ease-in";
+          setTimeout(() => {
+            if (document.body.contains(notification)) {
+              document.body.removeChild(notification);
+            }
+          }, 300);
+        }, 3000);
+      }
+
+      // Add CSS for notification animations
+      const style = document.createElement("style");
+      style.textContent = `
+            @keyframes slideIn {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            @keyframes slideOut {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(100%); opacity: 0; }
+            }
+        `;
+      document.head.appendChild(style);
+
+      // Initialize the app when DOM is loaded
+      document.addEventListener("DOMContentLoaded", init);
+    </script>
+  </body>
+</html>
